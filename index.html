@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIM Clicker — Серый Сигнал</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bees-bg" id="bees-bg"></div>
+
+  <div id="app">
+    <!-- TOP PLAYERS -->
+    <div class="leaderboard" id="leaderboard">
+      <div class="lb-title">🏆 Топ игроков</div>
+      <div class="lb-list" id="lb-list"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="balance-box">
+        <span class="label">Баланс</span>
+        <span id="balance">0</span>
+        <span class="currency">₽</span>
+      </div>
+      <div class="sim-status">
+        <span id="sim-indicator">Нет SIM</span>
+      </div>
+    </header>
+
+    <!-- Lore -->
+    <div class="lore-banner" id="lore-banner">
+      <p id="lore-text">Добро пожаловать в подпольный рынок серых SIM-карт.</p>
+    </div>
+
+    <!-- Phone -->
+    <main class="phone-area">
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-top">
+            <span class="signal" id="signal">▌▌▌▌</span>
+            <span class="battery">🔋 84%</span>
+          </div>
+          <div class="phone-display" id="display">
+            <div class="click-count" id="click-count">0 / 100</div>
+            <div class="status-text" id="status-text">Вставь SIM</div>
+          </div>
+          <div class="sim-slot" id="sim-slot">
+            <div class="sim-card" id="sim-card"></div>
+          </div>
+          <div class="phone-brand">ANDRY H2H</div>
+        </div>
+        <div class="phone-body">
+          <button class="click-btn" id="click-btn" disabled>НАЖАТЬ</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button class="action-btn buy-btn" id="buy-sim" disabled>Купить SIM</button>
+      <button class="action-btn shop-btn" id="open-shop">Улучшения</button>
+      <button class="action-btn casino-btn" id="open-casino">🎰 Казино</button>
+    </section>
+
+    <div class="bottom-row">
+      <button class="donate-btn" id="donate-btn">💎 Донат</button>
+    </div>
+
+    <!-- SHOP MODAL -->
+    <div class="modal hidden" id="shop-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Чёрный рынок</h2>
+          <button class="close-btn" id="close-shop">✕</button>
+        </div>
+        <div class="shop-list" id="shop-list"></div>
+        <div class="creator-lore">
+          Создано великим <b>Andry H2H</b> — отцом серого сигнала.
+        </div>
+      </div>
+    </div>
+
+    <!-- CASINO MODAL -->
+    <div class="modal hidden" id="casino-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🎰 Казино «Серый Сигнал»</h2>
+          <button class="close-btn" id="close-casino">✕</button>
+        </div>
+        <div class="casino-body">
+          <p class="casino-hint">Ставь рубли. RTP низкий — как и положено в подполье.</p>
+          <div class="casino-balance">Баланс: <span id="casino-balance">0</span>₽</div>
+
+          <div class="casino-game">
+            <div class="casino-label">Монетка (x1.8)</div>
+            <div class="bet-row">
+              <input type="number" id="bet-coin" value="50" min="10" class="bet-input" />
+              <button class="casino-play" id="play-coin">Орёл / Решка</button>
+            </div>
+            <div class="casino-result" id="result-coin"></div>
+          </div>
+
+          <div class="casino-game">
+            <div class="casino-label">Кубик (x4 при 6)</div>
+            <div class="bet-row">
+              <input type="number" id="bet-dice" value="50" min="10" class="bet-input" />
+              <button class="casino-play" id="play-dice">Бросить</button>
+            </div>
+            <div class="casino-result" id="result-dice"></div>
+          </div>
+
+          <div class="casino-game">
+            <div class="casino-label">Слоты (x8 джекпот)</div>
+            <div class="bet-row">
+              <input type="number" id="bet-slots" value="100" min="20" class="bet-input" />
+              <button class="casino-play" id="play-slots">Крутить</button>
+            </div>
+            <div class="slots-display" id="slots-display">🍒 🍋 7️⃣</div>
+            <div class="casino-result" id="result-slots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONATE MODAL -->
+    <div class="modal hidden" id="donate-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>💎 Донат Andry H2H</h2>
+          <button class="close-btn" id="close-donate">✕</button>
+        </div>
+        <div class="donate-body">
+          <p>Поддержи создателя серого сигнала</p>
+          <div class="donate-network">USDT TRC20</div>
+          <div class="donate-address" id="donate-address">TEz7jKc3J88sjHDgNsiqtYCvnGGsy7Lesi</div>
+          <button class="copy-btn" id="copy-address">Скопировать адрес</button>
+          <p class="donate-note">Спасибо. Пчёлы будут довольны.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALL MODAL -->
+    <div class="call-modal hidden" id="call-modal">
+      <div class="call-box">
+        <div class="call-avatar">📞</div>
+        <div class="call-from" id="call-from">Неизвестный</div>
+        <div class="call-message" id="call-message"></div>
+        <div class="call-actions">
+          <button class="call-hangup" id="call-hangup">Сбросить</button>
+          <a class="call-channel hidden" id="call-channel" href="https://t.me/AndryH2H" target="_blank">Открыть канал</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
